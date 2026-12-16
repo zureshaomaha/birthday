@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Virtual Hug</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 35px 15px;
+            background: #FFFCF8;
+            font-family: "Caveat", cursive;
+            text-align: center;
+            color: #526B89;
+            overflow-x: hidden;
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* VIDEO */
+        .hug-video {
+            width: 100%;
+            max-width: 350px;
+            margin: 35px auto 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hug-video video {
+            width: 100%;
+            display: block;
+            border-radius: 20px;
+            object-fit: contain;
+        }
+
+        /* CURVED ORANGE TEXT */
+        .curved-text {
+            position: absolute;
+            top: -15px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            overflow: visible;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .curved-text text {
+            font-family: "Caveat", cursive;
+            font-size: 36px;
+            font-weight: 600;
+            fill: #E89A45;
+        }
+
+        /* MWAAH TEXT */
+        .mwah {
+            font-family: "Caveat", cursive;
+            font-size: 38px;
+            font-weight: 600;
+            color: #E89A45;
+            margin: 12px 0 0;
+        }
+
+        /* HEART NEXT BUTTON */
+        .heart-button {
+            position: relative;
+
+            width: 100px;
+            height: 100px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 18px auto 0;
+
+            color: #C77F96;
+            text-decoration: none;
+            font-size: 100px;
+            line-height: 1;
+
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .heart-next {
+            position: absolute;
+            top: 37px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            font-family: "Caveat", cursive;
+            font-size: 22px;
+            color: #FFFCF8;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .heart-button:hover {
+            transform: scale(1.08);
+        }
+
+        /* MOBILE */
+        @media (max-width: 480px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            .hug-video {
+                max-width: 290px;
+                margin-top: 35px;
+            }
+
+            .curved-text {
+                top: -15px;
+                height: 85px;
+            }
+
+            .curved-text text {
+                font-size: 30px;
+            }
+
+            .mwah {
+                font-size: 34px;
+                margin-top: 10px;
+            }
+
+            .heart-button {
+                width: 80px;
+                height: 80px;
+                font-size: 80px;
+                margin-top: 12px;
+            }
+
+            .heart-next {
+                top: 30px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+
+        <div class="hug-video">
+
+            <!-- Curved text above the video -->
+            <svg class="curved-text" viewBox="0 0 350 100">
+                <defs>
+                    <path id="hug-curve"
+                          d="M 20,70 Q 175,0 330,70" />
+                </defs>
+
+                <text>
+                    <textPath href="#hug-curve"
+                              startOffset="50%"
+                              text-anchor="middle">
+                        Virtual hug for ya!
+                    </textPath>
+                </text>
+            </svg>
+
+            <!-- Bear hugging video -->
+            <video autoplay loop muted playsinline>
+                <source src="hug.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+
+            <!-- Kiss text underneath -->
+            <p class="mwah">Mwahh!</p>
+
+        </div>
+
+        <!-- Heart button -->
+        <a href="love.html" class="heart-button">
+            <span>♥</span>
+            <span class="heart-next">next</span>
+        </a>
+
+    </main>
+
+</body>
+</html>
